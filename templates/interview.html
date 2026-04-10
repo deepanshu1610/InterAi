@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>AI Interview</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<!-- 🔥 TOP BAR -->
+<div class="top-bar">
+
+    <div class="timer" id="timer">Time: 60s</div>
+
+    <div>
+        <button onclick="startInterview()" id="startBtn">Start</button>
+        <button onclick="stopInterview()">End</button>
+    </div>
+
+</div>
+
+<video id="camera" autoplay muted class="camera-box"></video>
+
+<!-- 🔥 MAIN LAYOUT -->
+<div class="main-container">
+
+    <!-- LEFT: CHAT -->
+    <div class="chat-container" id="chat"></div>
+
+    <!-- RIGHT: CODE EDITOR (ONLY IF CODING ROLE) -->
+    {% if is_coding_role %}
+    <div class="code-container">
+        
+        <select id="languageSelect">
+            <option>Java</option>
+            <option>Python</option>
+            <option>C++</option>
+        </select>
+
+        <textarea id="codeEditor" placeholder="Write your code here..."></textarea>
+
+        <button onclick="runCode()">Run Code</button>
+    </div>
+    {% endif %}
+
+</div>
+
+<!-- ================= INPUT ================= -->
+<div class="input-area">
+
+    <input 
+        type="text" 
+        id="inputBox" 
+        placeholder="> type your answer..." 
+    />
+
+    <button onclick="recordAnswer()">🎤</button>
+
+    <button onclick="submitAnswer()">Send</button>
+
+</div>
+
+<!-- ================= SCRIPT ================= -->
+
+<script>
+let questions = {{ questions | tojson | safe }};
+</script>
+
+<script src="{{ url_for('static', filename='js/interview.js') }}"></script>
+
+</body>
+
+</html>

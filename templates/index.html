@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>InterAI</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+<style>
+
+/* NAVBAR */
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 50px;
+position:sticky;
+top:0;
+background:var(--bg);
+z-index:10;
+}
+
+.logo{
+font-size:26px;
+font-weight:bold;
+}
+
+.nav-links{
+display:flex;
+gap:30px;
+}
+
+.nav-links a{
+text-decoration:none;
+color:var(--text);
+font-weight:500;
+}
+
+/* HERO */
+.hero-section{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:750px;
+padding:40px;
+min-height:70vh;
+}
+
+.hero-text{
+max-width:500px;
+}
+
+.hero-text h1{
+font-size:80px;
+margin-bottom:20px;
+}
+
+.hero-text p{
+color:var(--muted);
+margin-bottom:15px;
+font-size: 19px;
+}
+
+.hero-card{
+    width:320px;
+    height:320px;
+    padding:20px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background:#f3f0fa;
+    border-radius:30px;
+
+    box-shadow:
+    20px 20px 40px rgba(163,163,163,0.25),
+    -10px -10px 25px rgba(255,255,255,0.9);
+
+    transition: all 0.3s ease;
+
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-image{
+width:600%;
+height:300%;
+border-radius:20px;
+}
+
+/* GRID */
+.section{
+padding:60px;
+}
+
+.grid{
+display:grid;
+grid-template-columns: repeat(3,1fr);
+gap:25px;
+}
+
+.card{
+padding:25px;
+border-radius:20px;
+text-align:left;
+
+box-shadow:
+12px 12px 24px rgba(160,150,180,0.2),
+-8px -8px 16px rgba(255,255,255,0.9);
+}
+
+/* BIG CARD */
+.big-card{
+margin-top:30px;
+padding:30px;
+border-radius:20px;
+
+box-shadow:
+16px 16px 32px rgba(160,150,180,0.2),
+-10px -10px 24px rgba(255,255,255,0.9);
+}
+
+.card ul{
+padding-left:18px;
+margin-top:10px;
+}
+
+.card li{
+margin-bottom:8px;
+}
+
+/* FOOTER */
+.footer{
+padding:40px;
+text-align:center;
+color:var(--muted);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+<div class="logo">InterAI</div>
+
+<div class="nav-links">
+<a href="#services">Services</a>
+<a href="#work">Our Work</a>
+<a href="#about">About</a>
+<a href="/setup"><button>Start Interview</button></a>
+</div>
+</div>
+
+<!-- HERO -->
+<div class="hero-section">
+
+<div class="hero-text">
+
+<h1>Master Your Interviews with AI</h1>
+
+<p>Practice real interview scenarios powered by intelligent AI.
+Improve communication, confidence, and technical depth.
+Get personalized feedback instantly.</p>
+
+<a href="/setup">
+<button>Start Interview</button>
+</a>
+
+</div>
+
+<div class="hero-card">
+    <img src="{{ url_for('static', filename='images/hero.png') }}" alt="AI Interview" class="hero-image">
+</div>
+
+</div>
+
+<!-- FEATURES -->
+<div class="section" id="services">
+<div class="grid">
+
+<div class="card">
+<h3>🎤 Voice-Based Interviews</h3>
+<ul>
+<li>Speak naturally like real interviews</li>
+<li>AI captures your responses</li>
+<li>Improves communication skills</li>
+<li>Simulates real interviewer pressure</li>
+<li>Hands-free answering experience</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>🧠 AI Feedback System</h3>
+<ul>
+<li>Instant evaluation of answers</li>
+<li>Strength and weakness analysis</li>
+<li>Personalized suggestions</li>
+<li>Role-based feedback</li>
+<li>Improves answer quality</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>📊 Performance Tracking</h3>
+<ul>
+<li>Track your interview scores</li>
+<li>Skill-wise analysis</li>
+<li>Identify weak areas</li>
+<li>Monitor progress over time</li>
+<li>Become job-ready faster</li>
+</ul>
+</div>
+
+</div>
+</div>
+
+<!-- STATS -->
+<div class="section" id="work">
+<div class="grid">
+
+<div class="card">
+<h3>🚀 Multiple Roles</h3>
+<ul>
+<li>Java Developer</li>
+<li>Frontend & Backend</li>
+<li>Analyst roles</li>
+<li>Managerial positions</li>
+<li>Custom skill-based questions</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>⚡ Smart Questions</h3>
+<ul>
+<li>Dynamic question generation</li>
+<li>Adaptive follow-ups</li>
+<li>Difficulty-based questions</li>
+<li>Real-world scenarios</li>
+<li>AI-driven interview flow</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>🎯 Real Experience</h3>
+<ul>
+<li>Simulates real interviews</li>
+<li>Time pressure included</li>
+<li>Follow-up questioning</li>
+<li>AI interviewer interaction</li>
+<li>Confidence building system</li>
+</ul>
+</div>
+
+</div>
+</div>
+
+<!-- ABOUT -->
+<div class="section" id="about">
+
+<div class="big-card">
+
+<h2>Everything You Need to Crack Interviews</h2>
+
+<ul>
+<li>Practice technical and HR interviews</li>
+<li>Understand real interviewer expectations</li>
+<li>Improve communication and clarity</li>
+<li>Get AI-powered suggestions</li>
+<li>Build confidence before real interviews</li>
+</ul>
+
+</div>
+
+</div>
+
+<!-- EXTRA -->
+<div class="section">
+<div class="grid">
+
+<div class="card">
+<h3>💡 Intelligent Follow-ups</h3>
+<ul>
+<li>AI asks deeper questions</li>
+<li>Tests conceptual clarity</li>
+<li>Improves thinking ability</li>
+<li>Real interview simulation</li>
+<li>Adaptive questioning system</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>🗣 Communication Boost</h3>
+<ul>
+<li>Improve speaking skills</li>
+<li>Reduce hesitation</li>
+<li>Better sentence structure</li>
+<li>Confidence improvement</li>
+<li>Clear answer delivery</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>🏆 Career Ready</h3>
+<ul>
+<li>Prepare for real jobs</li>
+<li>Understand industry expectations</li>
+<li>Improve interview performance</li>
+<li>Build strong answers</li>
+<li>Increase selection chances</li>
+</ul>
+</div>
+
+</div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+<p>© 2026 InterAI — AI Mock Interview Platform</p>
+</div>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+entries.forEach(entry => {
+if(entry.isIntersecting){
+entry.target.classList.add("scroll-show");
+}
+});
+});
+
+document.querySelectorAll(".card, .hero-card, .big-card").forEach(el => {
+el.classList.add("scroll-hidden");
+observer.observe(el);
+});
+</script>
+
+</body>
+</html>

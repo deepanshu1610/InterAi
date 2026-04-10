@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Setup Interview</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+<style>
+
+/* MAIN LAYOUT */
+.setup-wrapper{
+display:flex;
+gap:40px;
+padding:60px;
+}
+
+/* LEFT FORM */
+.setup-container{
+flex:1;
+padding:35px;
+border-radius:25px;
+
+box-shadow:
+16px 16px 32px rgba(160,150,180,0.2),
+-10px -10px 24px rgba(255,255,255,0.9);
+}
+
+/* RIGHT PANEL */
+.info-panel{
+width:320px;
+padding:25px;
+border-radius:25px;
+
+box-shadow:
+12px 12px 24px rgba(160,150,180,0.2),
+-8px -8px 16px rgba(255,255,255,0.9);
+}
+
+/* FORM */
+label{
+font-weight:600;
+display:block;
+margin-top:15px;
+}
+
+select, input{
+width:100%;
+padding:12px;
+margin-top:6px;
+border-radius:12px;
+border:none;
+background:#EFEAF7;
+
+box-shadow:
+inset 6px 6px 12px #d9d4e3,
+inset -6px -6px 12px #ffffff;
+}
+
+/* BUTTON */
+.start-btn{
+margin-top:25px;
+width:100%;
+}
+
+/* ROLE DESCRIPTION */
+.role-info{
+margin-top:15px;
+font-size:14px;
+color:var(--muted);
+}
+
+/* TIPS */
+.tips{
+margin-top:15px;
+font-size:14px;
+}
+
+.tips li{
+margin-bottom:8px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="setup-wrapper">
+
+<!-- LEFT SIDE -->
+<div class="setup-container">
+
+<h2>Setup Your Interview</h2>
+
+<form action="/start_interview" method="POST" enctype="multipart/form-data">
+
+<label>Select Job Role</label>
+<select name="role" id="roleSelect" onchange="updateRoleInfo()">
+<option>Java Developer</option>
+<option>Frontend Developer</option>
+<option>Backend Developer</option>
+<option>DevOps Engineer</option>
+<option>Data Analyst</option>
+<option>Business Analyst</option>
+<option>Project Manager</option>
+<option>Product Manager</option>
+</select>
+
+<div class="role-info" id="roleInfo">
+Choose a role to see description
+</div>
+
+<label>Experience Level</label>
+<select name="level">
+<option>Fresher</option>
+<option>Experienced</option>
+</select>
+
+<label>Interview Type</label>
+<select name="type">
+<option>Technical</option>
+<option>HR</option>
+<option>Mixed</option>
+</select>
+
+<label>Upload Resume (Optional)</label>
+<input type="file" name="resume">
+
+<button class="start-btn" type="submit">Start Interview</button>
+
+</form>
+
+</div>
+
+<!-- RIGHT SIDE -->
+<div class="info-panel">
+
+<h3>💡 Tips Before You Start</h3>
+
+<ul class="tips">
+<li>Speak clearly and confidently</li>
+<li>Give structured answers</li>
+<li>Use real examples</li>
+<li>Don't rush your responses</li>
+<li>Stay calm under pressure</li>
+</ul>
+
+<h3 style="margin-top:20px;">🎤 System Check</h3>
+
+<p>✔ Microphone ready</p>
+<p>✔ Camera enabled</p>
+<p>✔ Stable environment</p>
+
+</div>
+
+</div>
+
+<script>
+
+/* ROLE DESCRIPTIONS */
+const roleDescriptions = {
+"Java Developer": "Focus on OOP, Java fundamentals, and backend logic.",
+"Frontend Developer": "Covers HTML, CSS, JavaScript, and UI design.",
+"Backend Developer": "Includes APIs, databases, and server-side logic.",
+"DevOps Engineer": "Focus on CI/CD, Docker, and cloud systems.",
+"Data Analyst": "Data cleaning, visualization, and SQL concepts.",
+"Business Analyst": "Requirement gathering and business processes.",
+"Project Manager": "Planning, execution, and team coordination.",
+"Product Manager": "Product strategy and user-focused thinking."
+};
+
+function updateRoleInfo(){
+let role = document.getElementById("roleSelect").value;
+document.getElementById("roleInfo").innerText = roleDescriptions[role];
+}
+
+</script>
+
+</body>
+</html>

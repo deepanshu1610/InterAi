@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Interview Result</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+<style>
+
+/* MAIN */
+.dashboard{
+padding:40px;
+max-width:1100px;
+margin:auto;
+}
+
+/* HEADER */
+.header{
+text-align:center;
+margin-bottom:30px;
+}
+
+.score-box{
+font-size:50px;
+font-weight:bold;
+margin-top:10px;
+}
+
+/* GRID */
+.grid{
+display:grid;
+grid-template-columns: repeat(3,1fr);
+gap:20px;
+}
+
+/* CARD */
+.card{
+padding:20px;
+border-radius:20px;
+
+
+box-shadow:
+12px 12px 24px rgba(160,150,180,0.2),
+-8px -8px 16px rgba(255,255,255,0.9);
+}
+
+/* FULL WIDTH */
+.full{
+grid-column: span 3;
+}
+
+/* LIST */
+ul{
+padding-left:18px;
+margin-top:10px;
+}
+
+li{
+margin-bottom:8px;
+}
+
+/* BADGE */
+.badge{
+display:inline-block;
+padding:8px 15px;
+border-radius:20px;
+font-weight:bold;
+margin-top:10px;
+}
+
+/* COLORS */
+.beginner{ background:#fee2e2; }
+.intermediate{ background:#fef3c7; }
+.strong{ background:#d1fae5; }
+
+/* BUTTON */
+.center{
+text-align:center;
+margin-top:30px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+<!-- HEADER -->
+<div class="header">
+
+<h1>Interview Dashboard</h1>
+
+<div class="score-box" id="score"></div>
+
+<div id="performanceBadge" class="badge"></div>
+
+<p id="message"></p>
+
+</div>
+
+<!-- GRID -->
+<div class="grid">
+
+<!-- SKILLS -->
+<div class="card">
+<h3> Skills Performance</h3>
+<ul id="skills"></ul>
+</div>
+
+<!-- STRENGTHS -->
+<div class="card">
+<h3> Strengths</h3>
+<ul id="strengths"></ul>
+</div>
+
+<!-- WEAKNESSES -->
+<div class="card">
+<h3> Weak Areas</h3>
+<ul id="weaknesses"></ul>
+</div>
+
+<!-- DETAILS -->
+<div class="card full">
+<h3> Detailed Feedback</h3>
+<ul id="details"></ul>
+</div>
+
+<!-- SUGGESTIONS -->
+<div class="card full">
+<h3> Suggestions</h3>
+<ul id="suggestions"></ul>
+</div>
+
+</div>
+
+<!-- BUTTON -->
+<div class="center">
+<a href="/"><button>Take Another Interview</button></a>
+</div>
+
+</div>
+
+<script>
+
+let raw = localStorage.getItem("feedback");
+
+if(!raw){
+document.body.innerHTML = "<h2 style='text-align:center;'>No result found</h2>";
+}
+else{
+
+let data = JSON.parse(raw);
+
+// SCORE
+document.getElementById("score").innerText = data.score + "%";
+
+// PERFORMANCE
+let badge = document.getElementById("performanceBadge");
+badge.innerText = data.performance;
+
+// COLOR
+if(data.performance === "Beginner"){
+badge.classList.add("beginner");
+}
+else if(data.performance === "Intermediate"){
+badge.classList.add("intermediate");
+}
+else{
+badge.classList.add("strong");
+}
+
+// PERSONAL MESSAGE
+let msg = "";
+
+if(data.performance === "Beginner"){
+msg = "You’re just getting started. Focus on basics and keep practicing.";
+}
+else if(data.performance === "Intermediate"){
+msg = "Good progress! With more practice, you can reach top level.";
+}
+else{
+msg = "Excellent performance! You're interview ready.";
+}
+
+document.getElementById("message").innerText = msg;
+
+// SKILLS
+for(let skill in data.skills){
+let li = document.createElement("li");
+li.innerText = skill + " : " + data.skills[skill] + "%";
+document.getElementById("skills").appendChild(li);
+}
+
+// STRENGTHS
+data.strengths.forEach(s=>{
+let li = document.createElement("li");
+li.innerText = s;
+document.getElementById("strengths").appendChild(li);
+});
+
+// WEAKNESSES
+data.weaknesses.forEach(w=>{
+let li = document.createElement("li");
+li.innerText = w;
+document.getElementById("weaknesses").appendChild(li);
+});
+
+// DETAILS
+data.details.forEach(d=>{
+let li = document.createElement("li");
+li.innerText = `${d.question} → ${d.level.toUpperCase()} (${d.score}%)`;
+document.getElementById("details").appendChild(li);
+});
+
+// SUGGESTIONS
+data.suggestions.forEach(s=>{
+let li = document.createElement("li");
+li.innerText = s;
+document.getElementById("suggestions").appendChild(li);
+});
+
+}
+
+</script>
+
+</body>
+</html>

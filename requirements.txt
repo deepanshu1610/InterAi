@@ -1,0 +1,6 @@
+flask
+spacy
+speechrecognition
+pyttsx3
+opencv-python
+PyPDF2
